@@ -1,0 +1,226 @@
+/*=============== GOOGLE FONTS ===============*/
+@import "@/assets/font/css2.css";
+/*=============== VARIABLES CSS ===============*/
+:root {
+  --header-height: 3.5rem;
+
+  /*========== Colors ==========*/
+  /*Color mode HSL(hue, saturation, lightness)*/
+  --first-color: hsl(353, 98%, 67%);
+  --first-color-alt: hsl(353, 50%, 47%);
+  --gradient-color: linear-gradient(
+    90deg,
+    var(--first-color),
+    var(--first-color-alt)
+  );
+  --black-color: hsl(353, 90%, 16%);
+
+  /*========== Font and typography ==========*/
+  /*.5rem = 8px | 1rem = 16px ...*/
+  --body-font: "Montserrat Alternates", sans-serif;
+  --biggest-font-size: 2.5rem;
+  --normal-font-size: 0.938rem;
+
+  /*========== Font weight ==========*/
+  --font-medium: 500;
+  --font-semi-bold: 600;
+  --font-bold: 700;
+
+  /*========== z index ==========*/
+  --z-tooltip: 10;
+  --z-fixed: 100;
+}
+
+/*========== Responsive typography ==========*/
+@media screen and (min-width: 1150px) {
+  :root {
+    --biggest-font-size: 5.5rem;
+    --normal-font-size: 1rem;
+  }
+}
+
+/*=============== BASE ===============*/
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  color: var(--black-color);
+  background-color: #fff;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/*=============== REUSABLE CSS CLASSES ===============*/
+.container {
+  max-width: 1120px;
+  margin-inline: 1.5rem;
+}
+
+/*=============== HEADER & NAV ===============*/
+
+.header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  z-index: var(--z-fixed);
+  transition: 0.4s;
+}
+
+.nav {
+  position: relative;
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.nav_logo {
+  display: flex;
+  align-items: center;
+  color: var(--black-color);
+  column-gap: 0.25rem;
+}
+
+.nav_logo i {
+  font-size: 2rem;
+}
+
+.nav_logo span {
+  font-weight: var(--font-semi-bold);
+}
+
+.nav_toggle,
+.nav_close {
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+}
+
+/* Navigation for mobile devices */
+@media screen and (max-width: 1150px) {
+  .nav_menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: hsla(353, 98%, 90%, 0.4);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 24px hsla(352, 90%, 4%, 0.2);
+    padding-block: 5rem 4rem;
+    transform: translateY(-100%);
+    /* transition: transform 0.4s; */
+  }
+  .nav_menu a {
+    font-weight: 600;
+  }
+}
+
+.nav_list {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 2rem;
+}
+
+.nav_link {
+  font-weight: var(--font-medium);
+  color: var(--black-color);
+}
+
+.nav_close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+/* Show menu */
+.show-menu {
+  transform: translateY(0%);
+}
+
+.transitionMenu {
+  transition: transform 0.4s;
+}
+/* Add blur header */
+.blur-header::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: hsla(353, 98%, 90%, 0.4);
+  backdrop-filter: blur(16px);
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+/*=============== HOME ===============*/
+
+/* Sakura petals */
+
+/*=============== BREAKPOINTS ===============*/
+/* For small devices */
+@media screen and (max-width: 320px) {
+  .container {
+    margin-inline: 1rem;
+  }
+}
+@media screen and (min-width: 350px) and (max-height: 680px) {
+  .home_container {
+    height: 700px;
+  }
+}
+/* For large devices */
+@media screen and (min-width: 1150px) {
+  .container {
+    margin-inline: auto;
+  }
+  .nav {
+    height: calc(var(--header-height) + 2rem);
+  }
+
+  .nav_toggle,
+  .nav_close {
+    display: none;
+  }
+  .nav_list {
+    flex-direction: row;
+    column-gap: 4rem;
+  }
+}
+/* For 2K resolutions (2048 x 1152) */
+@media screen and (min-width: 2048px) and (min-height: 1100px) {
+  .container {
+    max-width: 1300px;
+  }
+  .home_container {
+    height: 100vh;
+    display: grid;
+  }
+}
+/* For taller devices */
+@media screen and (max-width: 1150px) and (min-height: 900px) {
+  .home_container {
+    display: grid;
+  }
+}
