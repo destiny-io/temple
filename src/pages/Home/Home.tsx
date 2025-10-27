@@ -31,7 +31,6 @@ function Home() {
       lanternRefs.current[index] = el;
     }
   };
-
   useGSAP(() => {
     gsap.from(imgRefs.current[0], {
       duration: 5,
